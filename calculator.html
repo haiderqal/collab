@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/body.css" />
+    <title>Calculator</title>
+  </head>
+  <body>
+    <main>
+      <div class="parent-div">
+        <div class="calculate-section">
+          
+          <!-- Theme Toggle Button -->
+          <div class="theme-toggle-container">
+            <button id="theme-toggle" class="theme-btn">🌙 Dark</button>
+          </div>
+
+          <!-- Display -->
+          <div class="display" id="display">0</div>
+
+          <!-- Calculator Buttons -->
+          <p>
+            <button>AC</button>
+            <button>+/-</button>
+            <button>%</button>
+            <button class="col4">÷</button>
+          </p>
+
+          <p>
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button class="col4">x</button>
+          </p>
+
+          <p>
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button class="col4">-</button>
+          </p>
+
+          <p>
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button class="col4">+</button>
+          </p>
+
+          <p>
+            <button id="menu-btn" class="menu-btn">
+              <img src="svgs/calculator-svgrepo-com (4).svg" alt="Calculator icon">
+            </button>
+            <button>0</button>
+            <button>.</button>
+            <button class="col4">=</button>
+          </p>
+
+          <!-- Dropdown Menu (outside the button rows) -->
+          <div id="dropdown-menu" class="dropdown-menu">
+            <a href="#" class="dropdown-item" data-action="basic">
+              🔢 Basic Calculator
+            </a>
+            <a href="#" class="dropdown-item" data-action="scientific">
+              🧪 Scientific Calculator
+            </a>
+            <a href="#" class="dropdown-item" data-action="notes">
+              📝 Math Notes
+            </a>
+            <a href="#" class="dropdown-item" data-action="conversion">
+              💱 Conversion Rate
+            </a>
+            <a href="https://claude.ai" target="_blank" class="dropdown-item">
+              🤖 Claude AI
+            </a>
+          </div>
+
+        </div>
+      </div>
+      <script type="module" src="main.js"></script>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,302 @@
+/* ========== BASE STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+/* ========== CALCULATOR CONTAINER ========== */
+.parent-div {
+  padding: 0;
+  border-radius: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.calculate-section {
+  background: #1c1c1e;
+  padding: 24px;
+  border-radius: 32px;
+  width: 340px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.calculate-section p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.calculate-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== DISPLAY ========== */
+.display {
+  color: white;
+  font-size: 4rem;
+  font-weight: 300;
+  text-align: right;
+  padding: 32px 16px;
+  margin-bottom: 24px;
+  min-height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+/* ========== BUTTONS ========== */
+button {
+  width: 72px;
+  height: 72px;
+  font-size: 1.5rem;
+  font-weight: 400;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-color: #505050;
+  color: white;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Top row buttons (AC, +/-, %) */
+.calculate-section p:first-of-type button {
+  background-color: #a5a5a5;
+  color: #000;
+  font-weight: 500;
+}
+
+/* Operator buttons */
+.col4 {
+  background-color: #ff9f0a;
+  color: white;
+  font-size: 2rem;
+  font-weight: 300;
+}
+
+.col4:hover {
+  background-color: #ffb340;
+}
+
+/* Calculator icon button */
+.calculate-section button img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+/* Menu button (calculator icon) */
+.menu-btn {
+  position: relative;
+}
+
+/* ========== THEME TOGGLE BUTTON ========== */
+.theme-toggle-container {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.theme-btn {
+  width: auto;
+  height: auto;
+  padding: 6px 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.75rem;
+  font-weight: 400;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.theme-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.theme-btn:active {
+  transform: scale(0.98);
+}
+
+/* ========== DROPDOWN MENU ========== */
+.dropdown-menu {
+  position: absolute;
+  bottom: 100px;
+  left: 24px;
+  background: rgba(30, 30, 30, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 8px;
+  min-width: 220px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-item {
+  display: block;
+  padding: 12px 16px;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.dropdown-item:active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ========== LIGHT THEME ========== */
+body.light-theme {
+  background-color: #f0f0f5;
+  color: #1c1c1e;
+}
+
+body.light-theme .calculate-section {
+  background: #ffffff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .display {
+  color: #1c1c1e;
+}
+
+body.light-theme button {
+  background-color: #e5e5ea;
+  color: #1c1c1e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme button:hover {
+  background-color: #d1d1d6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .calculate-section p:first-of-type button {
+  background-color: #d1d1d6;
+  color: #1c1c1e;
+}
+
+body.light-theme .col4 {
+  background-color: #5e5ce6;
+  color: white;
+}
+
+body.light-theme .col4:hover {
+  background-color: #4a47d1;
+}
+
+body.light-theme .theme-btn {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: rgba(0, 0, 0, 0.7);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .theme-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+body.light-theme .calculate-section button img {
+  filter: brightness(0);
+}
+
+/* Light theme dropdown */
+body.light-theme .dropdown-menu {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .dropdown-item {
+  color: #1c1c1e;
+}
+
+body.light-theme .dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .dropdown-item:active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 480px) {
+  .calculate-section {
+    width: 320px;
+    padding: 20px;
+  }
+
+  button {
+    width: 64px;
+    height: 64px;
+    font-size: 1.3rem;
+  }
+
+  .display {
+    font-size: 3rem;
+    min-height: 100px;
+    padding: 24px 12px;
+  }
+
+  .theme-toggle-container {
+    top: 16px;
+    right: 16px;
+  }
+
+  .dropdown-menu {
+    min-width: 200px;
+  }
+}
